@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЛАВКА | Вкусно и бързо</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+<nav class="navbar">
+<a href="#" class="logo">ЛАВКА<span>.</span></a>
+
+<div class="nav-links">
+<a href="#home">Начало</a>
+<a href="#menu">Меню</a>
+<a href="#about">За нас</a>
+</div>
+
+<button class="cart-button" onclick="toggleCart()">
+🛒 Количка <span id="cart-count">0</span>
+</button>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<p class="subtitle">ДОБРЕ ДОШЛИ В ЛАВКА</p>
+<h1>Гладен ли си?<br>Ние сме <span>насреща!</span></h1>
+<p>Любимата ти храна, приготвена с вкус и настроение.</p>
+<a href="#menu" class="main-button">Разгледай менюто</a>
+</div>
+<div class="hero-decoration">🍔</div>
+</section>
+
+<section class="menu-section" id="menu">
+<div class="section-heading">
+<p class="subtitle">НАШИТЕ ПРЕДЛОЖЕНИЯ</p>
+<h2>Вкусно меню</h2>
+<p>Избери нещо вкусно за себе си!</p>
+</div>
+
+<input
+type="text"
+id="search"
+placeholder="Търси продукт..."
+oninput="renderProducts()"
+>
+
+<div class="categories">
+<button class="category active" onclick="filterCategory('Всички', this)">Всички</button>
+<button class="category" onclick="filterCategory('Бургери', this)">Бургери</button>
+<button class="category" onclick="filterCategory('Пици', this)">Пици</button>
+<button class="category" onclick="filterCategory('Сандвичи', this)">Сандвичи</button>
+<button class="category" onclick="filterCategory('Картофки', this)">Картофки</button>
+<button class="category" onclick="filterCategory('Напитки', this)">Напитки</button>
+<button class="category" onclick="filterCategory('Десерти', this)">Десерти</button>
+</div>
+
+<div class="products" id="products"></div>
+</section>
+
+<section class="about" id="about">
+<h2>Защо да избереш ЛАВКА?</h2>
+<p>Вкусна храна, разнообразно меню и лесно поръчване.</p>
+
+<div class="features">
+<div>🍔<h3>Вкусна храна</h3></div>
+<div>⚡<h3>Бързо обслужване</h3></div>
+<div>💗<h3>С любов към храната</h3></div>
+</div>
+</section>
+
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+
+<aside class="cart-panel" id="cart-panel">
+<div class="cart-header">
+<h2>Твоята количка 🛒</h2>
+<button onclick="toggleCart()">✕</button>
+</div>
+
+<div id="cart-items"></div>
+
+<div class="cart-total">
+<h3>Общо: <span id="cart-total">0.00 €</span></h3>
+<button class="main-button" onclick="checkout()">Поръчай</button>
+</div>
+</aside>
+
+<div class="modal" id="order-modal">
+<form id="order-form">
+<button type="button" class="close-modal" onclick="closeCheckout()">✕</button>
+<h2>Завърши поръчката</h2>
+
+<input type="text" id="customer-name" placeholder="Твоето име" required>
+<input type="tel" id="customer-phone" placeholder="Телефон" required>
+
+<select id="delivery" required>
+<option value="">Начин на получаване</option>
+<option value="Доставка">Доставка</option>
+<option value="Вземане на място">Вземане на място</option>
+</select>
+
+<input type="text" id="address" placeholder="Адрес за доставка">
+
+<button type="submit" class="main-button">Потвърди поръчката</button>
+</form>
+</div>
+
+<footer>
+<a href="#" class="logo">ЛАВКА<span>.</span></a>
+<p>Вкусна храна • Бързо обслужване • Лесно поръчване</p>
+<p>© 2026 ЛАВКА. Всички права запазени.</p>
+</footer>
+
+</body>
+</html>
